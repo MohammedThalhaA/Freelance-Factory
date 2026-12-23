@@ -1,0 +1,495 @@
+/* The blog: the list of posts and the posts themselves */
+@layer components {
+  .blog-head,
+  .blog-first,
+  .blog-rest,
+  .story,
+  .read-next,
+  .cover-top {
+    --side: 1.25rem;
+  }
+
+  /* ---------- A picture from edge to edge with the title on it ---------- */
+  .cover {
+    position: relative;
+    display: flex;
+    flex-direction: column-reverse;
+    overflow: hidden;
+    background: var(--wall);
+    color: var(--color-ink);
+  }
+  .cover[data-text="white"] {
+    color: #fff;
+  }
+  .cover picture {
+    display: block;
+    overflow: hidden;
+  }
+  .cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .cover-text {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    align-content: center;
+    gap: 1.25rem;
+    padding: 2rem var(--side, 1.5rem) 0.5rem;
+  }
+  .cover :is(h1, h2) {
+    font-size: clamp(2.375rem, 4.2vw, 4.125rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .cover-lead {
+    max-width: 42rem;
+    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .cover .chip {
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .cover .meta {
+    color: inherit;
+    font-weight: 500;
+  }
+  .cover .meta > *::before {
+    background: currentColor;
+  }
+  .cover-way {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+  .cover-way a {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 0;
+    font-weight: 600;
+  }
+  .cover-way a svg {
+    width: 1.25rem;
+    transition: transform 0.25s;
+  }
+  .cover-way a:hover svg {
+    transform: translateX(-0.25rem);
+  }
+  .cover :focus-visible {
+    outline-color: currentColor;
+  }
+
+  /* On a post the picture goes up behind the bar */
+  .cover-top {
+    margin-top: -5rem;
+    border-radius: 0 0 var(--round) var(--round);
+  }
+  .cover-top .cover-text {
+    padding-top: 7rem;
+  }
+  html[data-motion="on"] .cover-top img {
+    animation: cover-in 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  /* ---------- The list of posts ---------- */
+  .blog-head {
+    display: grid;
+    gap: 1rem;
+    padding: 3rem var(--side) 2rem;
+  }
+  .blog-head h1 {
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+  .blog-head p {
+    max-width: 30rem;
+    color: var(--color-soft);
+    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  }
+  .blog-first {
+    padding: 0 var(--side);
+  }
+  .blog-first .cover {
+    border-radius: 2rem;
+  }
+  .blog-first .cover-text {
+    padding: 2rem 1.5rem 0.5rem;
+  }
+  .blog-first .go {
+    right: 1.25rem;
+    bottom: 1.25rem;
+    width: 4rem;
+    height: 4rem;
+  }
+  .blog-first a:hover img {
+    transform: scale(1.04);
+  }
+  .blog-rest,
+  .next-posts {
+    display: grid;
+    gap: 2.75rem;
+  }
+  .blog-rest {
+    padding: 2.75rem var(--side) 4.75rem;
+  }
+
+  /* ---------- A post: headings, text and help beside each other ---------- */
+  .story {
+    display: grid;
+    gap: 3.5rem;
+    padding: 3rem var(--side) 4.75rem;
+  }
+  .toc {
+    display: none;
+  }
+  .prose {
+    min-width: 0;
+    font-size: clamp(1.125rem, 1.45vw, 1.3125rem);
+    line-height: 1.6;
+  }
+  .prose > * + * {
+    margin-top: 3.5rem;
+  }
+  .prose section[id] {
+    scroll-margin-top: 7.5rem;
+  }
+  .prose h2 {
+    font-size: clamp(1.75rem, 2.9vw, 2.625rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .prose p {
+    margin-top: 1.1rem;
+  }
+  .prose a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-orange);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25rem;
+  }
+  .prose a:hover {
+    color: var(--color-orange-deep);
+  }
+  .prose ul {
+    margin-top: 1.5rem;
+    padding: 0.5rem 1.5rem;
+    border-radius: 2rem;
+    background: var(--color-mist);
+  }
+  .prose li {
+    position: relative;
+    padding: 1.125rem 0 1.125rem 2.75rem;
+    line-height: 1.45;
+  }
+  .prose li + li {
+    border-top: 1px solid #d9dce5;
+  }
+  /* The gear from the logo */
+  .prose li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc(1.125rem + 0.725em - 0.75rem);
+    width: 1.5rem;
+    height: 1.5rem;
+    background: var(--color-orange);
+    mask: url("/brand/gear.svg") center / contain no-repeat;
+  }
+  .table-wrap {
+    margin-top: 1.5rem;
+    overflow-x: auto;
+    border-radius: 2rem;
+    background: var(--color-mist);
+  }
+  .table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(1rem, 1.3vw, 1.1875rem);
+    line-height: 1.45;
+  }
+  .table-wrap :is(th, td) {
+    padding: 1.125rem clamp(1rem, 1.8vw, 1.75rem);
+    text-align: left;
+    vertical-align: top;
+  }
+  .table-wrap thead {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .table-wrap thead th {
+    font: 500 1.25rem/1.3 var(--font-display);
+  }
+  .table-wrap tbody tr + tr {
+    border-top: 1px solid #d9dce5;
+  }
+  .table-wrap tbody th {
+    font-weight: 600;
+  }
+
+  /* Two answers next to each other */
+  .versus {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .versus section {
+    padding: 2rem 1.75rem 1.5rem;
+    border-radius: 2rem;
+    background: var(--color-mist);
+  }
+  .versus section + section {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .versus h2 {
+    font-size: clamp(1.625rem, 2.2vw, 2rem);
+  }
+  .versus ul {
+    margin-top: 0.75rem;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+  .versus section + section li + li {
+    border-color: #ffffff2e;
+  }
+
+  /* Robot with an offer to help */
+  .helper > div {
+    margin-top: 3rem;
+    border-radius: 2rem;
+    background: var(--color-peach);
+  }
+  .helper img {
+    display: block;
+    width: auto;
+    height: 14.5rem;
+    margin: -3rem auto 0;
+  }
+  .helper-text {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    padding: 1.75rem;
+    border-radius: 2rem;
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .helper h2 {
+    font-size: 1.75rem;
+    line-height: 1.15;
+  }
+  .helper p {
+    color: var(--color-cloud);
+    line-height: 1.5;
+  }
+  .helper .btn {
+    --fill: #fff;
+    --on-fill: var(--color-ink);
+    height: 3.75rem;
+    font-size: 1.25rem;
+  }
+  .helper-more {
+    justify-self: center;
+    padding: 0.375rem;
+    font-weight: 600;
+  }
+  .helper-more:hover {
+    color: var(--color-orange);
+  }
+  .helper :focus-visible {
+    outline-color: #fff;
+  }
+
+  .read-next {
+    padding: 4rem var(--side) 4.75rem;
+    border-radius: var(--round);
+    background: var(--color-mist);
+  }
+  .read-next .notch {
+    --cut: var(--color-mist);
+  }
+  .read-next .chip {
+    background: #fff;
+  }
+  .next-posts {
+    margin-top: 2.25rem;
+  }
+
+  @media (min-width: 50rem) {
+    .blog-head,
+    .blog-first,
+    .blog-rest,
+    .story,
+    .read-next,
+    .cover-top {
+      --side: max(2.5rem, calc((100vw - 100rem) / 2));
+    }
+    .cover-top {
+      margin-top: -6.5rem;
+    }
+    .cover-top .cover-text {
+      padding-top: 9rem;
+    }
+    .blog-head {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      padding: 4.5rem var(--side) 3rem;
+    }
+    .blog-first .cover {
+      border-radius: 3rem;
+    }
+    .blog-rest,
+    .next-posts {
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem 2rem;
+    }
+    .blog-rest {
+      padding-block: 3.5rem 7rem;
+    }
+    :is(.blog-rest, .next-posts) .notch {
+      aspect-ratio: 1.5;
+      max-height: none;
+    }
+    .versus {
+      grid-template-columns: 1fr 1fr;
+    }
+    .prose ul {
+      padding: 0.75rem 2.25rem;
+    }
+    .versus ul {
+      padding: 0;
+    }
+    .read-next {
+      padding-block: 6rem 6.5rem;
+    }
+    .next-posts {
+      margin-top: 3rem;
+    }
+  }
+
+  /* Wide windows: text on the picture, and three columns below it */
+  @media (min-width: 75rem) {
+    .cover {
+      display: grid;
+      align-items: center;
+    }
+    .cover picture {
+      position: absolute;
+      inset: 0;
+    }
+    .cover img {
+      height: 100%;
+      object-fit: cover;
+      object-position: 100% 50%;
+    }
+    .cover-top {
+      min-height: clamp(48rem, 43vw, 64rem);
+    }
+    .cover-top .cover-text {
+      width: min(52vw, 100vw - 55rem);
+      padding: 9rem 0 3rem var(--side);
+      gap: 1.5rem;
+    }
+    .blog-first .cover {
+      min-height: 41rem;
+    }
+    .blog-first .cover-text {
+      width: min(51%, 100% - 46rem);
+      padding: 3.5rem 0 3.5rem 4rem;
+      gap: 1.5rem;
+    }
+    .blog-first .go {
+      right: 2rem;
+      bottom: 2rem;
+      width: 5rem;
+      height: 5rem;
+    }
+    .story {
+      grid-template-columns: 17rem minmax(0, 1fr) 21rem;
+      gap: 4.5rem;
+      padding-block: 5.5rem 7rem;
+    }
+    .prose > * + * {
+      margin-top: 4.5rem;
+    }
+    .toc {
+      display: block;
+      position: sticky;
+      top: 7.5rem;
+      align-self: start;
+    }
+    .toc h2 {
+      font-size: 1.375rem;
+    }
+    .toc ol {
+      margin-top: 1.25rem;
+    }
+    .toc li {
+      position: relative;
+      padding-left: 1.5rem;
+    }
+    /* The line beside the list fills up as you read */
+    .toc li::before,
+    .toc li::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0.1875rem;
+      background: var(--color-steel);
+    }
+    .toc li::after {
+      background: var(--color-orange);
+      transform: scaleY(0);
+      transform-origin: 50% 0;
+      transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .toc li[data-read]::after {
+      transform: none;
+    }
+    .toc a {
+      display: block;
+      padding: 0.625rem 0;
+      color: var(--color-soft);
+      line-height: 1.35;
+      transition: color 0.25s;
+    }
+    .toc a:hover,
+    .toc a[aria-current] {
+      color: var(--color-ink);
+    }
+    .toc a[aria-current] {
+      font-weight: 600;
+    }
+    .helper > div {
+      position: sticky;
+      top: 10rem;
+    }
+  }
+
+  /* Between phone and wide window the robot sits beside its text */
+  @media (min-width: 50rem) and (max-width: 74.99rem) {
+    .helper > div {
+      display: grid;
+      grid-template-columns: 16rem 1fr;
+      align-items: end;
+    }
+  }
+}
+
+@keyframes cover-in {
+  from {
+    transform: scale(1.08);
+  }
+}
