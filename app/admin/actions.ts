@@ -6,11 +6,12 @@ import { redirect } from "next/navigation";
 import { logIn, logOut, mustBeLoggedIn } from "@/lib/admin/auth";
 import { Trouble, change, type Pictures } from "@/lib/admin/store";
 import { walls } from "@/lib/admin/walls";
-import { firstContent, kinds, type Items, type Kind } from "@/lib/database";
+import { firstContent, isKind, type Items, type Kind } from "@/lib/database";
 import type { Post } from "@/lib/posts";
 import type { Review } from "@/lib/reviews";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
+import type { Member } from "@/lib/team";
 import type { Work } from "@/lib/work";
 
 export type Result = { error?: string };
@@ -29,7 +30,6 @@ export async function leave() {
 /* Everything from the browser is checked again here */
 
 type Item = Items[Kind];
-const isKind = (k: unknown): k is Kind => kinds.includes(k as Kind);
 
 function words(form: FormData, field: string, label: string, max: number, needed = true) {
   const text = String(form.get(field) ?? "")
@@ -147,6 +147,18 @@ function readReview(form: FormData, slug: string, old?: Review): Review {
   };
 }
 
+function readMember(form: FormData, slug: string, old?: Member): Member {
+  const image = form.get("nophoto") === "on" ? undefined : old?.image;
+  return {
+    slug,
+    name: words(form, "name", "Name", 60),
+    service: words(form, "service", "Service", 60),
+    text: words(form, "text", "What they do", 90),
+    ...(image && { image }),
+    ...(form.get("hidden") === "on" && { hidden: true }),
+  };
+}
+
 const isUpload = (path?: string): path is string => Boolean(path?.startsWith("/uploads/"));
 
 function showChanges() {
@@ -173,11 +185,11 @@ export async function save(kind: Kind, was: string, form: FormData): Promise<Res
   return answer(async () => {
     if (!isKind(kind)) throw new Trouble("Unknown list.");
     if (!services.some((s) => s.name === form.get("service"))) throw new Trouble("Choose a service.");
-    // A testimonial has no page of its own, so its address only has to be different from the others
-    const slug =
-      kind === "reviews"
-        ? was || `${address(String(form.get("name") ?? "")) || "client"}-${randomBytes(3).toString("hex")}`
-        : address(String(form.get("slug") || form.get(kind === "work" ? "name" : "title") || ""));
+    // Testimonials and people have no page of their own, so their address only has to be different from the others
+    const noPage = kind === "reviews" || kind === "team";
+    const slug = noPage
+      ? was || `${address(String(form.get("name") ?? "")) || kind}-${randomBytes(3).toString("hex")}`
+      : address(String(form.get("slug") || form.get(kind === "work" ? "name" : "title") || ""));
     if (!slug) throw new Trouble("Write the page address in English letters.");
     const picture = await newPicture(form, slug);
     await change(kind, (all) => {
@@ -187,13 +199,15 @@ export async function save(kind: Kind, was: string, form: FormData): Promise<Res
       if (list.some((x, i) => x.slug === slug && i !== at))
         throw new Trouble("Another one already has this page address. Change it a little.");
       const old = was ? list[at] : undefined;
-      if (kind !== "reviews" && !picture && !old?.image) throw new Trouble("Choose a picture.");
+      if (!noPage && !picture && !old?.image) throw new Trouble("Choose a picture.");
       const item =
         kind === "work"
           ? readWork(form, slug, old as Work)
           : kind === "posts"
             ? readPost(form, slug, old as Post, Boolean(picture))
-            : readReview(form, slug, old as Review);
+            : kind === "reviews"
+              ? readReview(form, slug, old as Review)
+              : readMember(form, slug, old as Member);
       const pictures: Pictures = {};
       if (picture) {
         item.image = picture.path;
@@ -206,6 +220,8 @@ export async function save(kind: Kind, was: string, form: FormData): Promise<Res
       return {
         list: (samplesGo ? next.filter((x) => !("sample" in x && x.sample)) : next) as Items[typeof kind][],
         pictures,
+        // With a new address the post keeps its views
+        views: kind === "posts" && old && was !== slug ? { from: `/blog/${was}`, to: `/blog/${slug}` } : undefined,
       };
     });
   });
@@ -226,6 +242,7 @@ export async function remove(kind: Kind, slug: string): Promise<Result> {
       return {
         list: (samplesBack ? samples : left) as Items[typeof kind][],
         pictures: isUpload(old.image) ? { [old.image]: null } : {},
+        views: kind === "posts" ? { from: `/blog/${slug}` } : undefined,
       };
     });
   });

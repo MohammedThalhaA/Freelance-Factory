@@ -9,6 +9,7 @@ const lists = [
   { href: "/admin", label: "Projects" },
   { href: "/admin?show=posts", label: "Blogs" },
   { href: "/admin?show=reviews", label: "Testimonials" },
+  { href: "/admin?show=team", label: "Team" },
 ];
 
 export function AdminNav() {

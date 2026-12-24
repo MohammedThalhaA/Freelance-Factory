@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { MotionButton } from "@/components/motion";
 import { mustBeLoggedIn } from "@/lib/admin/auth";
 import { hasDatabase } from "@/lib/database";
+import { NotSeen } from "@/components/seen";
 import { AdminNav } from "./admin-nav";
 
 export const dynamic = "force-dynamic";
@@ -11,6 +12,7 @@ export default async function InLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <AdminNav />
+      <NotSeen />
       <main id="main">
         {!hasDatabase() && (
           <p role="alert" className="admin-error mx-(--pad) mt-8">

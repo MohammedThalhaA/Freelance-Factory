@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import { Notch, PostCard } from "@/components/cards";
 import { IdeaField } from "@/components/forms";
 import { Icon, ServiceIcon, Sparks, Star } from "@/components/icons";
+import { Maker } from "@/components/maker";
 import { MotionButton } from "@/components/motion";
 import { Promises } from "@/components/promises";
 import { Robot } from "@/components/robot";
@@ -13,7 +14,8 @@ import { getPosts } from "@/lib/posts";
 import { getReviews } from "@/lib/reviews";
 import { pageMeta } from "@/lib/seo";
 import { serviceByName, services } from "@/lib/services";
-import { place, site, team } from "@/lib/site";
+import { place, site } from "@/lib/site";
+import { getTeam } from "@/lib/team";
 import { getWork } from "@/lib/work";
 import { Heading, ReadAlong } from "@/components/words";
 
@@ -63,7 +65,7 @@ const steps = [
 ];
 
 export default async function Home() {
-  const [work, posts, reviews] = await Promise.all([getWork(), getPosts(), getReviews()]);
+  const [work, posts, reviews, team] = await Promise.all([getWork(), getPosts(), getReviews(), getTeam()]);
   return (
     <>
       <header className="hero" data-spot="/" data-scrub="leave">
@@ -234,28 +236,9 @@ export default async function Home() {
             The people who will work on your project. You can talk to them any time.
           </p>
         </div>
-        <div className="mt-8 grid grid-cols-2 gap-x-3.5 gap-y-7 tab:mt-[3.25rem] tab:gap-[1.375rem] desk:grid-cols-4">
+        <div className="makers">
           {team.map((m, i) => (
-            <Link
-              key={m.service}
-              data-in="card"
-              style={{ "--i": i } as CSSProperties}
-              href={`/services/${serviceByName(m.service).slug}`}
-              className="maker block"
-            >
-              <Notch
-                src={m.image}
-                tilt
-                alt=""
-                sizes="(min-width: 1200px) 300px, 50vw"
-                style={{ background: i % 2 ? "var(--color-peach)" : "var(--color-steel)" }}
-              />
-              <span className="chip mt-3.5 mb-2 max-tab:!px-3 max-tab:!py-1.5 max-tab:!text-[0.875rem] tab:mt-6 tab:mb-3.5">
-                {m.service}
-              </span>
-              <h3 className="text-[1.3125rem] tab:text-[1.6875rem]">{m.name || "Your name"}</h3>
-              <p className="mt-1.5 text-soft max-tab:text-[0.9375rem] max-tab:leading-[1.4]">{m.text}</p>
-            </Link>
+            <Maker key={m.slug} member={m} i={i} />
           ))}
         </div>
       </section>

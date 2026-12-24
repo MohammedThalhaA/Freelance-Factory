@@ -12,10 +12,11 @@ Built with Next.js, React, Tailwind CSS and Three.js.
 
 | What | File |
 | --- | --- |
-| WhatsApp, email, Instagram, domain, city, team names | `lib/site.ts` |
+| WhatsApp, email, Instagram, domain, city | `lib/site.ts` |
 | Services, their text and questions | `lib/services.ts` |
 | Projects in the portfolio | `/admin` on the site |
 | Client testimonials | `/admin` on the site |
+| Team | `/admin` on the site. A robot without a name leaves when a person with the same service is added. |
 | Blog posts | `/admin` on the site |
 | Pictures | `public/images` |
 | Colours, and the size of everything (`font-size: 80%`) | top of `app/globals.css` |
@@ -23,13 +24,17 @@ Built with Next.js, React, Tailwind CSS and Three.js.
 
 ## The admin page
 
-Open `/admin` to add, change, hide, move and delete projects, blog posts and testimonials. The sample testimonials go away when the first real one is added. The names of its settings are in `.env.example`.
+Open `/admin` to add, change, hide, move and delete projects, blog posts, testimonials and people of the team. The sample testimonials go away when the first real one is added. The names of its settings are in `.env.example`.
 
 Everything is kept in the Postgres database that `DATABASE_URL` points to. Every build makes the tables if they are missing and fills a new database with the first content from the `content` folder. After that the `content` folder is not used.
 
 - On your computer: put `ADMIN_PASSWORD` and `DATABASE_URL` in `.env.local`.
 - On Vercel: connect the database to the project, add `ADMIN_PASSWORD`, and deploy again.
 - Your computer and the live site use the same database. What you change on your computer shows on the live site within about 5 minutes.
+
+### Visitors
+
+The admin page shows how many people visit the site, and how often each post was opened. Only the live site counts. Robots, and browsers in which somebody opened `/admin`, are left out. Only numbers are kept (`lib/views.ts`), nothing about the person.
 
 ## Google
 

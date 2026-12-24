@@ -4,15 +4,17 @@ import { attachDatabasePool } from "@vercel/functions";
 import { Pool } from "pg";
 import type { Post } from "./posts.ts";
 import type { Review } from "./reviews.ts";
+import type { Member } from "./team.ts";
 import type { Work } from "./work.ts";
 
 /**
- * Projects, blog posts, testimonials and their pictures live in a Postgres database.
+ * Projects, blog posts, testimonials, the team and their pictures live in a Postgres database.
  * Without DATABASE_URL the site shows the first content from the content folder, and nothing can be saved.
  */
-export type Kind = "work" | "posts" | "reviews";
-export const kinds: Kind[] = ["work", "posts", "reviews"];
-export type Items = { work: Work; posts: Post; reviews: Review };
+export type Kind = "work" | "posts" | "reviews" | "team";
+export const kinds: Kind[] = ["work", "posts", "reviews", "team"];
+export const isKind = (k: unknown): k is Kind => kinds.includes(k as Kind);
+export type Items = { work: Work; posts: Post; reviews: Review; team: Member };
 
 const address = () => process.env.DATABASE_URL || process.env.POSTGRES_URL || "";
 export const hasDatabase = () => Boolean(address());
@@ -20,7 +22,7 @@ export const hasDatabase = () => Boolean(address());
 /** Our tables have a room of their own in the database. Tests use another one. */
 const room = process.env.DATABASE_SCHEMA || "site";
 if (!/^[a-z_]+$/.test(room)) throw new Error("DATABASE_SCHEMA may only have small letters and _");
-export const tables = { room, lists: `${room}.lists`, pictures: `${room}.pictures` };
+export const tables = { room, lists: `${room}.lists`, pictures: `${room}.pictures`, views: `${room}.views` };
 
 let pool: Pool | undefined;
 export function database() {

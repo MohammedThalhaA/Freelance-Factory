@@ -4,11 +4,13 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition, type CSSProperties, type ReactNode } from "react";
 import { Icon } from "@/components/icons";
+import { robotOf } from "@/components/maker";
 import { Testimonial } from "@/components/testimonials";
 import type { Kind } from "@/lib/database";
 import { walls } from "@/lib/admin/walls";
 import type { Post, Section } from "@/lib/posts";
 import type { Review } from "@/lib/reviews";
+import type { Member } from "@/lib/team";
 import type { Work } from "@/lib/work";
 import { save } from "../../actions";
 
@@ -82,10 +84,25 @@ type ShellProps = {
   side: (fresh: boolean) => ReactNode;
   /** Draws the whole card itself. The picture is then a small photo that may be left out. */
   card?: (look: Look, photo?: string) => ReactNode;
+  /** The picture while there is no photo */
+  robot?: (service: string) => string;
   children: ReactNode;
 };
 
-function FormShell({ kind, was, image, hidden, shape, look: start, read, extra, side, card, children }: ShellProps) {
+function FormShell({
+  kind,
+  was,
+  image,
+  hidden,
+  shape,
+  look: start,
+  read,
+  extra,
+  side,
+  card,
+  robot,
+  children,
+}: ShellProps) {
   const router = useRouter();
   const [busy, saving] = useTransition();
   const [error, setError] = useState<string>();
@@ -129,7 +146,8 @@ function FormShell({ kind, was, image, hidden, shape, look: start, read, extra, 
     }
   };
 
-  const shown = picture?.url ?? (look.nophoto ? undefined : image);
+  const photo = picture?.url ?? (look.nophoto ? undefined : image);
+  const shown = photo ?? robot?.(look.service);
   const wall = walls.find((w) => w.wall === look.wall);
   return (
     <form
@@ -187,7 +205,12 @@ function FormShell({ kind, was, image, hidden, shape, look: start, read, extra, 
               <Icon name="plus" />
             </span>
           ) : (
-            <span className="notch" data-tilt data-empty={!shown || undefined}>
+            <span
+              className="notch"
+              data-tilt
+              data-empty={!shown || undefined}
+              data-robot={(robot && !photo) || undefined}
+            >
               {shown ? (
                 <Image key={shown} src={shown} alt="The chosen picture" width={1080} height={1040} unoptimized />
               ) : (
@@ -373,6 +396,35 @@ export function ReviewForm({ item, services }: { item?: Review; services: string
         <input className="input" name="role" defaultValue={item?.role} maxLength={90} />
       </Field>
       <Services services={services} value={item?.service} />
+    </FormShell>
+  );
+}
+
+export function MemberForm({ item, services }: { item?: Member; services: string[] }) {
+  return (
+    <FormShell
+      kind="team"
+      was={item?.slug ?? ""}
+      image={item?.image}
+      hidden={item?.hidden}
+      robot={robotOf}
+      shape="An upright photo looks best. Without one the robot stands there."
+      look={{ title: item?.name || "Their name", line: item?.text ?? "", service: item?.service ?? services[0] }}
+      read={(form) => ({
+        title: text(form, "name") || "Their name",
+        line: text(form, "text"),
+        service: text(form, "service"),
+        nophoto: form.get("nophoto") === "on",
+      })}
+      side={(fresh) => !fresh && item?.image && <Switch name="nophoto">Remove the photo</Switch>}
+    >
+      <Field label="Name">
+        <input className="input" name="name" defaultValue={item?.name} maxLength={60} required />
+      </Field>
+      <Services services={services} value={item?.service} />
+      <Field label="What they do" hint="For example: designs and builds your site">
+        <input className="input" name="text" defaultValue={item?.text} maxLength={90} required />
+      </Field>
     </FormShell>
   );
 }

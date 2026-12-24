@@ -4,6 +4,7 @@ import { Data } from "./data";
 import { Effects } from "./effects";
 import { Footer } from "./footer";
 import { Nav } from "./nav";
+import { Seen } from "./seen";
 
 /** Everything around a page that visitors see. The admin pages do not use it. */
 export function Shell({ children }: { children: ReactNode }) {
@@ -19,6 +20,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <main id="main">{children}</main>
       <Footer />
       <Effects />
+      <Seen />
       <Data value={businessData} />
     </>
   );

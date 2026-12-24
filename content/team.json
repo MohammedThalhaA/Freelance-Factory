@@ -1,0 +1,6 @@
+[
+  { "slug": "website", "name": "", "service": "Website", "text": "Designs and builds your site" },
+  { "slug": "app", "name": "", "service": "App", "text": "Makes your Android and iPhone app" },
+  { "slug": "software", "name": "", "service": "Software", "text": "Writes the tools your shop runs on" },
+  { "slug": "video-editing", "name": "", "service": "Video editing", "text": "Cuts your reels, ads and videos" }
+]

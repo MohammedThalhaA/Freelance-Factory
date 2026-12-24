@@ -8,23 +8,18 @@ export const site = {
   /** Your domain, for example "https://freelancefactory.in" */
   url: "",
   /** Your city, for example "Chennai". It goes into page titles for local Google search. */
-  city: "",
+  city: "Chennai",
   /** Country code first, only digits, for example "919876543210" */
-  whatsapp: "",
-  email: "",
+  whatsapp: "916381265681",
+  email: "freelancefactory12@gmail.com",
   /** Your Instagram name without the @ */
-  instagram: "",
+  instagram: "freelance_.factory",
 };
 
-export const team = [
-  { service: "Website", name: "", text: "Designs and builds your site", image: "/images/maker-website.webp" },
-  { service: "App", name: "", text: "Makes your Android and iPhone app", image: "/images/maker-app.webp" },
-  { service: "Software", name: "", text: "Writes the tools your shop runs on", image: "/images/maker-software.webp" },
-  { service: "Video editing", name: "", text: "Cuts your reels, ads and videos", image: "/images/maker-video.webp" },
-];
-
 export const place = site.city || "India";
-export const baseUrl = (site.url || "http://localhost:3000").replace(/\/$/, "");
+/** Without a domain, Vercel tells the address of the live site. Share pictures need it. */
+const onVercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const baseUrl = (site.url || (onVercel ? `https://${onVercel}` : "http://localhost:3000")).replace(/\/$/, "");
 export const readyForGoogle = Boolean(site.url && (site.whatsapp || site.email));
 
 export const contacts = [

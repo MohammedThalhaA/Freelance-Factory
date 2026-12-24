@@ -139,6 +139,65 @@
     text-align: center;
   }
 
+  /* How many people visit the website */
+  .reach {
+    display: grid;
+    gap: 1.75rem;
+    margin: 3rem var(--pad) 0;
+  }
+  .reach > div p {
+    max-width: 27rem;
+    margin-top: 0.875rem;
+    color: var(--color-soft);
+  }
+  .reach dl {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+  .reach dl > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.75rem;
+    padding: 1.375rem 1.5rem 1.25rem;
+    border-radius: 1.75rem;
+    background: var(--color-mist);
+    transition:
+      background-color 0.35s,
+      color 0.35s;
+  }
+  .reach dl > div:first-child {
+    background: var(--color-orange);
+    color: #fff;
+  }
+  .reach dt {
+    font-weight: 500;
+  }
+  .reach dd {
+    font: 500 clamp(2.25rem, 4vw, 3.5rem) / 1 var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+  @media (hover: hover) {
+    .reach dl > div:hover {
+      background: var(--color-orange);
+      color: #fff;
+    }
+  }
+  @media (min-width: 50rem) {
+    .reach dl {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+  }
+  @media (min-width: 75rem) {
+    .reach {
+      grid-template-columns: 1fr 1.9fr;
+      align-items: center;
+      gap: 4.5rem;
+    }
+  }
+
   /* ---------- Lists: cards on the dark part, like the services ---------- */
   .shelf {
     display: grid;
@@ -152,6 +211,17 @@
   .shelf .notch {
     --cut: var(--color-ink);
     background-color: var(--color-ink-2);
+  }
+  /* A robot stands in for a photo */
+  .shelf .post[data-robot] .notch,
+  .edit-picture .notch[data-robot] {
+    background: var(--color-peach);
+  }
+  .shelf .post[data-robot] .notch > img,
+  .edit-picture .notch[data-robot] > img {
+    padding-top: 1.25rem;
+    object-fit: contain;
+    object-position: 50% 100%;
   }
   .shelf .go {
     background: var(--color-ink-3);

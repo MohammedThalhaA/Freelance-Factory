@@ -3,11 +3,16 @@ import type { CSSProperties } from "react";
 import { Notch, PageHead, niceDate } from "@/components/cards";
 import { Icon } from "@/components/icons";
 import { mustBeLoggedIn } from "@/lib/admin/auth";
-import { readList, type Kind } from "@/lib/database";
+import { isKind, readList, type Kind } from "@/lib/database";
+import { readPostViews, readVisitors } from "@/lib/views";
+import { robotOf } from "@/components/maker";
 import { Face, QuoteMark } from "@/components/testimonials";
+import { Heading } from "@/components/words";
 import { CardButtons } from "./card-buttons";
 
 const saved: Record<string, string> = { saved: "Saved.", deleted: "Deleted." };
+const number = (n: number) => n.toLocaleString("en-IN");
+const count = (n: number, one: string, many: string) => `${number(n)} ${n === 1 ? one : many}`;
 const sizes = "(min-width: 1200px) 33vw, (min-width: 800px) 50vw, 100vw";
 
 const text = {
@@ -29,16 +34,24 @@ const text = {
     add: "Add a testimonial",
     needs: "The client’s own words and name.",
   },
+  team: {
+    title: "team",
+    lead: "The people on the home page. A robot leaves when you add a person who does the same service.",
+    add: "Add a teammate",
+    needs: "A name and what they do. A photo if you have one.",
+  },
 };
 
 type Card = {
   slug: string;
   title: string;
   about?: string;
+  seen?: string[];
   service: string;
   page: string;
   image?: string;
   quote?: string;
+  robot?: boolean;
   sample?: boolean;
   hidden?: boolean;
 };
@@ -46,18 +59,39 @@ type Card = {
 export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   await mustBeLoggedIn();
   const { show, done } = await searchParams;
-  const kind: Kind = show === "posts" || show === "reviews" ? show : "work";
-  const [work, posts, reviews] = await Promise.all([readList("work"), readList("posts"), readList("reviews")]);
+  const kind: Kind = isKind(show) ? show : "work";
+  const [work, posts, reviews, team, visitors, views] = await Promise.all([
+    readList("work"),
+    readList("posts"),
+    readList("reviews"),
+    readList("team"),
+    readVisitors(),
+    readPostViews(),
+  ]);
+  const seen = (slug: string) => {
+    const n = views.get(slug);
+    return n ? [count(n.people, "person", "people"), count(n.views, "view", "views")] : ["No views yet"];
+  };
   const cards: Card[] = {
     work: () => work.map((w) => ({ ...w, title: w.name, about: w.what, page: `/work#${w.slug}` })),
-    posts: () => posts.map((p) => ({ ...p, about: niceDate(p.date), page: `/blog/${p.slug}` })),
+    posts: () => posts.map((p) => ({ ...p, about: niceDate(p.date), seen: seen(p.slug), page: `/blog/${p.slug}` })),
     reviews: () => reviews.map((r) => ({ ...r, title: r.name, about: r.role, page: "/#clients" })),
+    team: () =>
+      team.map((m) => ({
+        ...m,
+        title: m.name || "No name yet",
+        about: m.text,
+        page: "/#team",
+        image: m.image ?? robotOf(m.service),
+        robot: !m.image,
+      })),
   }[kind]();
   const note = saved[String(done)];
   const lists = [
     { of: "work", href: "/admin", label: "Projects", count: work.length },
     { of: "posts", href: "/admin?show=posts", label: "Blogs", count: posts.length },
     { of: "reviews", href: "/admin?show=reviews", label: "Testimonials", count: reviews.length },
+    { of: "team", href: "/admin?show=team", label: "Team", count: team.length },
   ];
 
   return (
@@ -79,6 +113,37 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
         </p>
       )}
 
+      {visitors && (
+        <section className="reach">
+          <div>
+            <Heading>
+              Website <span className="hot">visitors</span>
+            </Heading>
+            <p data-in="soft">
+              {visitors.since
+                ? `Counted since ${niceDate(visitors.since)}. One person counts once a day. `
+                : "Nobody has been counted yet. One person counts once a day. "}
+              Your own visits in this browser are left out.
+            </p>
+          </div>
+          <dl data-in="list">
+            {(
+              [
+                ["Today", visitors.today],
+                ["Last 7 days", visitors.week],
+                ["Last 30 days", visitors.month],
+                ["In total", visitors.all],
+              ] as const
+            ).map(([label, n]) => (
+              <div key={label} data-tilt>
+                <dt>{label}</dt>
+                <dd>{number(n)}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
       <section className="dark shelf" aria-label={`Your ${text[kind].title}`}>
         <article className="maker lit add-card" data-in="card">
           <Link href={`/admin/edit?kind=${kind}`} className="block rounded-[2rem]">
@@ -93,6 +158,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
             className="post"
             data-in="card"
             data-hidden={c.hidden || undefined}
+            data-robot={c.robot || undefined}
             style={{ "--i": (i + 1) % 3 } as CSSProperties}
           >
             <Link href={`/admin/edit?kind=${kind}&slug=${c.slug}`} className="block rounded-[2rem]">
@@ -118,6 +184,9 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
             {c.about && (
               <p className="meta">
                 <span>{c.about}</span>
+                {c.seen?.map((s) => (
+                  <span key={s}>{s}</span>
+                ))}
               </p>
             )}
             <CardButtons

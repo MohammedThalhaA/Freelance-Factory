@@ -17,6 +17,9 @@ if (!hasDatabase()) {
       kind text primary key, items jsonb not null, changed timestamptz not null default now())`);
     await c.query(`create table if not exists ${tables.pictures} (
       name text primary key, data bytea not null, added timestamptz not null default now())`);
+    await c.query(`create table if not exists ${tables.views} (
+      path text not null, day date not null, views int not null default 0, people int not null default 0,
+      primary key (path, day))`);
     for (const kind of kinds) {
       const { rowCount } = await c.query(
         `insert into ${tables.lists} (kind, items) values ($1, $2) on conflict (kind) do nothing`,

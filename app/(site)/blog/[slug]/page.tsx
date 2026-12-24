@@ -7,12 +7,12 @@ import { PostCard, niceDate } from "@/components/cards";
 import { Contents } from "@/components/contents";
 import { Data } from "@/components/data";
 import { Icon } from "@/components/icons";
+import { robotOf } from "@/components/maker";
 import { PostPicture } from "@/components/post-picture";
 import { Body } from "@/components/rich";
 import { getPosts, type Section } from "@/lib/posts";
 import { pageMeta, postData, trail } from "@/lib/seo";
 import { serviceByName } from "@/lib/services";
-import { team } from "@/lib/site";
 import { Heading } from "@/components/words";
 
 export const generateStaticParams = async () => (await getPosts()).map(({ slug }) => ({ slug }));
@@ -57,7 +57,6 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   const p = posts.find((x) => x.slug === slug);
   if (!p) notFound();
   const service = serviceByName(p.service);
-  const maker = team.find((m) => m.service === p.service);
   const sections = withIds(p.sections);
   const rows: (typeof sections)[] = [];
   for (const s of sections) {
@@ -115,7 +114,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
           </div>
           <aside className="helper" aria-labelledby="helper-title">
             <div>
-              {maker && <Image src={maker.image} alt="" width={659} height={947} sizes="260px" />}
+              <Image src={robotOf(p.service)} alt="" width={659} height={947} sizes="260px" />
               <div className="helper-text">
                 <h2 id="helper-title">Need help with {service.full.toLowerCase()}?</h2>
                 <p>Tell us what you want to make. You get the full price before any work starts.</p>

@@ -3,15 +3,15 @@ import { notFound } from "next/navigation";
 import { PageHead } from "@/components/cards";
 import { Icon } from "@/components/icons";
 import { mustBeLoggedIn } from "@/lib/admin/auth";
-import { readList } from "@/lib/database";
+import { isKind, readList } from "@/lib/database";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
-import { PostForm, ReviewForm, WorkForm } from "./forms";
+import { MemberForm, PostForm, ReviewForm, WorkForm } from "./forms";
 
 export default async function EditPage({ searchParams }: PageProps<"/admin/edit">) {
   await mustBeLoggedIn();
   const { kind, slug } = await searchParams;
-  if (kind !== "work" && kind !== "posts" && kind !== "reviews") notFound();
+  if (!isKind(kind)) notFound();
   const names = services.map((s) => s.name);
   const find = <T extends { slug: string }>(list: T[]) => {
     const item = list.find((x) => x.slug === slug);
@@ -21,12 +21,13 @@ export default async function EditPage({ searchParams }: PageProps<"/admin/edit"
   const project = kind === "work" ? find(await readList("work")) : undefined;
   const post = kind === "posts" ? find(await readList("posts")) : undefined;
   const review = kind === "reviews" ? find(await readList("reviews")) : undefined;
+  const member = kind === "team" ? find(await readList("team")) : undefined;
 
   return (
     <div key={`${kind} ${slug}`}>
       <Link href={`/admin?show=${kind}`} className="edit-back">
         <Icon name="left" />
-        {{ work: "All projects", posts: "All posts", reviews: "All testimonials" }[kind]}
+        {{ work: "All projects", posts: "All posts", reviews: "All testimonials", team: "All teammates" }[kind]}
       </Link>
       {kind === "work" && (
         <>
@@ -55,6 +56,14 @@ export default async function EditPage({ searchParams }: PageProps<"/admin/edit"
             {review ? "Change the" : "Add a"} <span className="hot">testimonial</span>
           </PageHead>
           <ReviewForm item={review} services={names} />
+        </>
+      )}
+      {kind === "team" && (
+        <>
+          <PageHead lead="People like to know who will work for them. A real photo helps them trust you.">
+            {member ? "Change" : "Add a"} <span className="hot">{member?.name || "teammate"}</span>
+          </PageHead>
+          <MemberForm item={member} services={names} />
         </>
       )}
     </div>

@@ -1047,6 +1047,39 @@
     max-width: none;
     transform: translateX(-50%);
   }
+  /* Four beside each other on computers, two on phones. A last row that is not full stands in the middle. */
+  .makers {
+    --beside: 2;
+    --gap: 0.875rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.75rem var(--gap);
+    margin-top: 2rem;
+  }
+  .makers > * {
+    width: calc((100% - (var(--beside) - 1) * var(--gap)) / var(--beside) - 0.01px);
+  }
+  @media (min-width: 50rem) {
+    .makers {
+      --gap: 1.375rem;
+      row-gap: 2.5rem;
+      margin-top: 3.25rem;
+    }
+  }
+  @media (min-width: 75rem) {
+    .makers {
+      --beside: 4;
+    }
+  }
+  /* A real photo fills the card, a robot stands in it */
+  .maker[data-photo] .notch > img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-position: 50% 25%;
+    transform: none;
+  }
   .maker .cut {
     border-top-left-radius: 2.125rem;
   }

@@ -234,6 +234,13 @@
   .maker:hover .notch > img {
     scale: 1.17;
   }
+  .maker[data-photo] .notch {
+    overflow: hidden;
+    clip-path: none;
+  }
+  .maker[data-photo]:hover .notch > img {
+    scale: 1.06;
+  }
   .maker h3,
   .post h3 {
     transition: color 0.25s;
@@ -410,6 +417,9 @@
       .maker[data-seen] .notch > img {
         animation: jump 0.95s var(--pop) backwards;
         animation-delay: calc(var(--i, 0) * 110ms + 0.3s);
+      }
+      .maker[data-photo][data-seen] .notch > img {
+        animation: none;
       }
       .maker[data-seen] > :not(.notch) {
         animation: soft 0.8s var(--out) backwards;
