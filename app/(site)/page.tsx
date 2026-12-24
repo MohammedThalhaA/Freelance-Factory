@@ -7,12 +7,14 @@ import { Icon, ServiceIcon, Sparks, Star } from "@/components/icons";
 import { MotionButton } from "@/components/motion";
 import { Promises } from "@/components/promises";
 import { Robot } from "@/components/robot";
+import { Testimonials } from "@/components/testimonials";
 import { WorkSlider } from "@/components/work-slider";
-import { posts } from "@/lib/posts";
+import { getPosts } from "@/lib/posts";
+import { getReviews } from "@/lib/reviews";
 import { pageMeta } from "@/lib/seo";
 import { serviceByName, services } from "@/lib/services";
 import { place, site, team } from "@/lib/site";
-import { work } from "@/lib/work";
+import { getWork } from "@/lib/work";
 import { Heading, ReadAlong } from "@/components/words";
 
 const title = `Freelance Web and App Developers, Video Editors | ${site.name}`;
@@ -60,7 +62,8 @@ const steps = [
   ],
 ];
 
-export default function Home() {
+export default async function Home() {
+  const [work, posts, reviews] = await Promise.all([getWork(), getPosts(), getReviews()]);
   return (
     <>
       <header className="hero" data-spot="/" data-scrub="leave">
@@ -257,36 +260,56 @@ export default function Home() {
         </div>
       </section>
 
-      <section data-spot="/work" className="pb-[4.75rem] tab:pb-28">
-        <div className="row px-(--pad)">
-          <Heading>
-            Have a look at
-            <br />
-            our <span className="hot">portfolio</span>
-          </Heading>
-          <Link href="/work" className="btn">
-            See all work
-            <Icon name="out" />
-          </Link>
-        </div>
-        <WorkSlider work={work} names={services.map((s) => s.name)} />
-      </section>
+      {work.length > 0 && (
+        <section data-spot="/work" className="pb-[4.75rem] tab:pb-28">
+          <div className="row px-(--pad)">
+            <Heading>
+              Have a look at
+              <br />
+              our <span className="hot">portfolio</span>
+            </Heading>
+            <Link href="/work" className="btn">
+              See all work
+              <Icon name="out" />
+            </Link>
+          </div>
+          <WorkSlider
+            work={work}
+            names={services.map((s) => s.name).filter((n) => work.some((w) => w.service === n))}
+          />
+        </section>
+      )}
 
       <section
+        id="clients"
         data-spot="/work"
         className="dark relative overflow-hidden pt-[3.75rem] pb-12 text-center tab:pt-22 tab:pb-19"
       >
         <div className="px-6">
           <Heading>
-            Promises we keep on
-            <br />
-            <span className="hot">every project</span>
+            {reviews.length > 0 ? (
+              <>
+                What our
+                <br />
+                <span className="hot">clients say</span>
+              </>
+            ) : (
+              <>
+                Promises we keep on
+                <br />
+                <span className="hot">every project</span>
+              </>
+            )}
           </Heading>
           <p data-in="soft" className="mx-auto mt-5 max-w-[32.5rem]">
-            Simple rules, so you always know where you stand with us.
+            {reviews.length > 0
+              ? reviews[0].sample
+                ? "These are samples. Real words from our clients come here."
+                : "In their own words, after we worked together."
+              : "Simple rules, so you always know where you stand with us."}
           </p>
         </div>
-        <Promises />
+        {reviews.length > 0 ? <Testimonials reviews={reviews} /> : <Promises />}
       </section>
 
       <section data-spot="/contact" className="px-4 py-20 text-center tab:px-(--pad) tab:pt-29 tab:pb-27.5">
@@ -326,22 +349,24 @@ export default function Home() {
         </div>
       </div>
 
-      <section data-spot="/blog" className="block-y">
-        <div className="row tab:!items-center">
-          <Heading>
-            From our <span className="hot">blog</span>
-          </Heading>
-          <Link href="/blog" className="btn">
-            View all posts
-            <Icon name="out" />
-          </Link>
-        </div>
-        <div className="mt-8 grid gap-11 tab:mt-[3.25rem] tab:grid-cols-3 tab:gap-[1.625rem]">
-          {posts.slice(0, 3).map((p, i) => (
-            <PostCard key={p.slug} post={p} lit={i === 1} i={i} />
-          ))}
-        </div>
-      </section>
+      {posts.length > 0 && (
+        <section data-spot="/blog" className="block-y">
+          <div className="row tab:!items-center">
+            <Heading>
+              From our <span className="hot">blog</span>
+            </Heading>
+            <Link href="/blog" className="btn">
+              View all posts
+              <Icon name="out" />
+            </Link>
+          </div>
+          <div className="mt-8 grid gap-11 tab:mt-[3.25rem] tab:grid-cols-3 tab:gap-[1.625rem]">
+            {posts.slice(0, 3).map((p, i) => (
+              <PostCard key={p.slug} post={p} lit={i === 1} i={i} />
+            ))}
+          </div>
+        </section>
+      )}
     </>
   );
 }

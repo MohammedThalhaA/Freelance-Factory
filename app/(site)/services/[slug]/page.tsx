@@ -5,10 +5,10 @@ import { notFound } from "next/navigation";
 import { PageHead, PostCard } from "@/components/cards";
 import { Data } from "@/components/data";
 import { Icon } from "@/components/icons";
-import { posts } from "@/lib/posts";
+import { getPosts } from "@/lib/posts";
 import { pageMeta, serviceData, trail } from "@/lib/seo";
 import { services } from "@/lib/services";
-import { work } from "@/lib/work";
+import { getWork } from "@/lib/work";
 import { Heading } from "@/components/words";
 
 /** Any other address shows the "not here" page */
@@ -25,8 +25,9 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
   if (!s) notFound();
+  const [posts, work] = await Promise.all([getPosts(), getWork()]);
   const samples = work.filter((w) => w.service === s.name);
-  const post = posts.find((p) => p.slug === s.post)!;
+  const post = posts.find((p) => p.slug === s.post) ?? posts.find((p) => p.service === s.name) ?? posts[0];
   const others = services.filter((x) => x !== s);
 
   return (
@@ -145,7 +146,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       </section>
 
       <section className="grid gap-11 px-(--pad) pb-[4.75rem] tab:grid-cols-[1fr_1.35fr] tab:gap-[4.5rem] tab:pb-28">
-        <PostCard post={post} level="h2" />
+        {post && <PostCard post={post} level="h2" />}
         <div>
           <Heading className="!text-[clamp(1.875rem,2.9vw,2.625rem)]">
             We also <span className="hot">do</span>

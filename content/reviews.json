@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "sample-1",
+    "name": "Client name",
+    "role": "Their business and city",
+    "service": "Website",
+    "quote": "Your client’s words come here. Two or three sentences about how the work went are enough.",
+    "sample": true
+  },
+  {
+    "slug": "sample-2",
+    "name": "Client name",
+    "role": "Their business and city",
+    "service": "App",
+    "quote": "This card shows how a testimonial looks. Ask your client what they needed, and what is easier for them now.",
+    "sample": true
+  },
+  {
+    "slug": "sample-3",
+    "name": "Client name",
+    "role": "Their business and city",
+    "service": "Video editing",
+    "quote": "A real name, a photo and the name of the business help new visitors trust these words.",
+    "sample": true
+  }
+]

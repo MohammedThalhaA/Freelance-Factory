@@ -5,7 +5,7 @@ import { Data } from "@/components/data";
 import { Icon } from "@/components/icons";
 import { pageMeta, trail } from "@/lib/seo";
 import { serviceByName } from "@/lib/services";
-import { work } from "@/lib/work";
+import { getWork } from "@/lib/work";
 
 export const metadata = pageMeta(
   "/work",
@@ -13,7 +13,8 @@ export const metadata = pageMeta(
   "Website design, mobile app, billing software and video editing samples by the Freelance Factory team. See how we work before you hire us.",
 );
 
-export default function WorkPage() {
+export default async function WorkPage() {
+  const work = await getWork();
   return (
     <>
       <PageHead lead="Websites, a mobile app, billing software and a product video. The ones marked as samples are made by us to show our style. They are not client jobs.">
@@ -50,9 +51,17 @@ export default function WorkPage() {
                     </li>
                   ))}
                 </ul>
-                <Link href={`/services/${service.slug}`} className="btn btn-line mt-8">
-                  {service.full}
-                </Link>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  {w.link && (
+                    <a href={w.link} target="_blank" rel="noopener" className="btn">
+                      Open it
+                      <Icon name="out" />
+                    </a>
+                  )}
+                  <Link href={`/services/${service.slug}`} className="btn btn-line">
+                    {service.full}
+                  </Link>
+                </div>
               </div>
             </article>
           );

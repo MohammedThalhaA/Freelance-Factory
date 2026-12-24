@@ -16,6 +16,14 @@ const small: Record<string, ReactNode> = {
   plus: <path d="M12 4v16M4 12h16" />,
   play: <path d="M7 4l13 8-13 8z" fill="currentColor" />,
   pause: <path d="M8 5v14M16 5v14" strokeWidth={4} />,
+  up: <path d="M12 20V4M6 10l6-6 6 6" />,
+  down: <path d="M12 4v16M6 14l6 6 6-6" />,
+  eye: (
+    <>
+      <path d="M2 12c3-5 6.5-7 10-7s7 2 10 7c-3 5-6.5 7-10 7s-7-2-10-7z" />
+      <circle cx="12" cy="12" r="2.6" />
+    </>
+  ),
   chat: <path d="M3 5h18v12H11l-5 4.4V17H3z" />,
 };
 

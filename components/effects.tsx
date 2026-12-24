@@ -89,6 +89,8 @@ export function Effects() {
       if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const link = (e.target as Element).closest<HTMLAnchorElement>("a[href]");
       if (!link || link.target || link.origin !== location.origin || link.pathname !== location.pathname) return;
+      // Another list or form on the same address is a new page
+      if (link.search !== location.search) return;
       if (link.hash === "#main") return;
       const place = link.hash ? document.getElementById(link.hash.slice(1)) : null;
       if (link.hash && !place) return;

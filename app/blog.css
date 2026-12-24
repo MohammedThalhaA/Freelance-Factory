@@ -117,6 +117,9 @@
   .blog-first {
     padding: 0 var(--side);
   }
+  .blog-none {
+    padding: 0 var(--pad) 2rem;
+  }
   .blog-first .cover {
     border-radius: 2rem;
   }
@@ -391,6 +394,20 @@
       height: 100%;
       object-fit: cover;
       object-position: 100% 50%;
+    }
+    /* A photo from the admin page stands on the right, so the title keeps its own colour behind it */
+    .cover[data-plain] picture {
+      left: 54%;
+    }
+    .cover[data-plain] img {
+      object-position: 50% 50%;
+    }
+    .cover-top[data-plain] .cover-text {
+      width: 52vw;
+      padding-right: 1rem;
+    }
+    .blog-first .cover[data-plain] .cover-text {
+      width: 52%;
     }
     .cover-top {
       min-height: clamp(48rem, 43vw, 64rem);

@@ -1,0 +1,825 @@
+/*
+ * The team's own pages behind /admin.
+ * The bar, buttons, cards, headings and movement come from globals.css and effects.css, the same as on the site.
+ * Here is only what the site itself does not have.
+ */
+@layer components {
+  .admin :disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .admin code {
+    padding: 0.125rem 0.45rem;
+    border-radius: 0.5rem;
+    background: var(--color-peach);
+    color: var(--color-ink);
+    font-size: 0.9em;
+  }
+  .admin .admin-error {
+    padding: 0.875rem 1.25rem;
+    border-radius: 1.25rem;
+    background: var(--color-peach);
+    color: var(--color-ink);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .admin-ok {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: fit-content;
+    max-width: calc(100% - 2.5rem);
+    margin: 1.5rem auto 0;
+    padding: 0.5rem 1.5rem 0.5rem 0.5rem;
+    border-radius: 2rem;
+    background: var(--color-ink);
+    color: #fff;
+    font-weight: 500;
+  }
+  .admin-ok svg {
+    flex: none;
+    width: 2.25rem;
+    padding: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-orange);
+  }
+  /* The gear from the logo turns while something is being saved */
+  .gear {
+    display: inline-block;
+    flex: none;
+    width: 1.1em;
+    height: 1.1em;
+    background: currentColor;
+    mask: url("/brand/gear.svg") center / contain no-repeat;
+  }
+  .admin .pick[aria-current] {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .admin .pick b {
+    margin-left: 0.25rem;
+    color: var(--color-orange-deep);
+    font-weight: 600;
+  }
+  .admin .pick[aria-current] b {
+    color: var(--color-orange);
+  }
+  .menu .log-out {
+    display: grid;
+    flex: none;
+  }
+
+  /* ---------- Login: the first screen of the home page, with a password in place of the buttons ---------- */
+  .login {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+  .login .bar,
+  .login .hero {
+    flex: none;
+  }
+  .login .hero {
+    height: clamp(34rem, 100dvh - 12rem, 46.375rem);
+  }
+  .login .pair {
+    width: min(100% - 1.5rem, 40rem);
+  }
+  .login .field {
+    margin: 0;
+    background: #fff;
+  }
+  .field .eye {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.375rem;
+    height: 3.375rem;
+    border-radius: 50%;
+    background: #ffe6dc;
+    color: var(--color-orange-deep);
+    transition:
+      background-color 0.25s,
+      color 0.25s,
+      scale 0.35s var(--pop);
+  }
+  .field .eye svg {
+    width: 1.75rem;
+  }
+  .field .eye:hover {
+    scale: 1.08;
+  }
+  .field .eye[aria-pressed="true"] {
+    background: var(--color-orange);
+    color: #fff;
+  }
+  /* The robot says what went wrong */
+  .login-say {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 0.75rem);
+    width: max-content;
+    max-width: 100%;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--color-ink);
+    border-radius: 1.875rem;
+    background: #fff;
+    font: 500 1.125rem/1.35 var(--font-display);
+    translate: -50% 0;
+  }
+  .login-off {
+    padding: 1rem 1.75rem;
+    line-height: 1.5;
+  }
+  .login-foot {
+    flex: 1;
+    min-height: 7rem;
+    padding: 4.25rem var(--pad) 1.25rem;
+    border-radius: var(--round) var(--round) 0 0;
+    text-align: center;
+  }
+
+  /* ---------- Lists: cards on the dark part, like the services ---------- */
+  .shelf {
+    display: grid;
+    gap: 3.25rem 1.75rem;
+    margin-top: 2.5rem;
+    padding: 2.5rem var(--pad) 3.5rem;
+  }
+  .shelf > article {
+    min-width: 0;
+  }
+  .shelf .notch {
+    --cut: var(--color-ink);
+    background-color: var(--color-ink-2);
+  }
+  .shelf .go {
+    background: var(--color-ink-3);
+  }
+  .shelf h2 {
+    font-size: clamp(1.5625rem, 2.02vw, 1.8125rem);
+    line-height: 1.18;
+    overflow-wrap: anywhere;
+    transition: color 0.25s;
+  }
+  .shelf .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.375rem 0 0.875rem;
+  }
+  .shelf .chip {
+    background: var(--color-ink-3);
+  }
+  .shelf .meta {
+    margin-top: 0.75rem;
+    color: var(--color-cloud);
+  }
+  .shelf .post[data-hidden] .notch > img {
+    filter: grayscale(1);
+    opacity: 0.5;
+  }
+  .shelf .add-card .notch {
+    height: auto;
+    aspect-ratio: 1.056;
+    max-height: 29.375rem;
+    border-radius: 2rem 2rem 0 2rem;
+    background-color: var(--color-orange);
+  }
+  .shelf .add-card .notch > img {
+    height: 94%;
+  }
+  .shelf .add-card .go {
+    background: var(--color-orange);
+  }
+  .shelf .add-card:hover h2 {
+    color: var(--color-orange);
+  }
+  .shelf .add-card h2 {
+    margin-top: 1.375rem;
+  }
+  .shelf .add-card p {
+    margin-top: 0.5rem;
+  }
+
+  /* A testimonial in the list. It turns orange like the service cards. */
+  .quote-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    aspect-ratio: 1.056;
+    max-height: 29.375rem;
+    width: 100%;
+    padding: 2rem;
+    border-radius: 2rem;
+    background: var(--color-ink-2);
+    color: #fff;
+    transition: background-color 0.35s;
+  }
+  .quote-card > svg {
+    flex: none;
+    width: 3.25rem;
+    color: var(--color-orange);
+    transition: color 0.35s;
+  }
+  .quote-card > span:not(.face) {
+    display: -webkit-box;
+    overflow: hidden;
+    margin-bottom: auto;
+    font: 500 1.375rem/1.4 var(--font-display);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 6;
+    line-clamp: 6;
+    overflow-wrap: anywhere;
+  }
+  a:hover > .quote-card,
+  a:focus-visible > .quote-card {
+    background: var(--color-orange);
+  }
+  a:hover > .quote-card > svg,
+  a:focus-visible > .quote-card > svg {
+    color: #fff;
+  }
+  .quote-card .face {
+    transition:
+      background-color 0.35s,
+      color 0.35s;
+  }
+  a:hover > .quote-card .face,
+  a:focus-visible > .quote-card .face {
+    background: #fff;
+    color: var(--color-orange-deep);
+  }
+  .shelf .post[data-hidden] .quote-card {
+    opacity: 0.5;
+  }
+
+  .card-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+  .grow {
+    flex: 1;
+  }
+  .card-buttons .arrow,
+  .admin-parts .arrow {
+    width: 2.875rem;
+    height: 2.875rem;
+  }
+  .card-buttons .arrow,
+  .card-buttons .pick {
+    background: var(--color-ink-3);
+    color: #fff;
+  }
+  .card-buttons .arrow:not(:disabled):hover {
+    background: var(--color-orange);
+  }
+  .card-buttons .pick:not(:disabled):hover {
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .card-buttons .admin-error {
+    flex-basis: 100%;
+  }
+  .admin .arrow:disabled {
+    scale: none;
+  }
+
+  .admin dialog {
+    width: min(100% - 2.5rem, 36rem);
+    margin: auto;
+    border-radius: 2.5rem;
+    background: var(--color-ink-2);
+    color: #fff;
+  }
+  .admin dialog::backdrop {
+    background: #0d0f16cc;
+  }
+  .admin dialog > div {
+    padding: 2.5rem;
+  }
+  .admin dialog h2 {
+    font-size: clamp(1.875rem, 2.9vw, 2.5rem);
+    animation: none !important;
+  }
+  .admin dialog p {
+    margin-top: 0.875rem;
+  }
+
+  /* ---------- Forms: the contact page's fields, and a card that shows the result ---------- */
+  .edit-back {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    width: fit-content;
+    margin: 2rem var(--pad) 0;
+    padding: 0.375rem 0;
+    font-weight: 600;
+  }
+  .edit-back svg {
+    width: 1.25rem;
+    color: var(--color-orange-deep);
+    transition: translate 0.35s var(--out);
+  }
+  .edit-back:hover {
+    color: var(--color-orange-deep);
+  }
+  .edit-back:hover svg {
+    translate: -0.375rem 0;
+  }
+  .edit-back + header {
+    padding-top: 1rem;
+  }
+  .admin-form {
+    display: grid;
+    gap: 3rem;
+    padding: 2.5rem var(--pad) 3rem;
+  }
+  .edit-fields {
+    display: grid;
+    align-content: start;
+    gap: 1.875rem;
+    min-width: 0;
+  }
+  .edit-field {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .edit-field > span {
+    font-weight: 600;
+    transition: color 0.25s;
+  }
+  .edit-field:focus-within > span {
+    color: var(--color-orange-deep);
+  }
+  .edit-field small {
+    color: var(--color-soft);
+    font-size: 0.9em;
+  }
+  .admin .input {
+    transition:
+      border-color 0.25s,
+      box-shadow 0.25s;
+  }
+  .admin .input:hover:not(:focus) {
+    border-color: #8d93a6;
+  }
+  .admin textarea.input {
+    display: block;
+    field-sizing: content;
+    min-height: 7.5rem;
+    resize: vertical;
+  }
+
+  .edit-side {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+    min-width: 0;
+    padding: 1.5rem 1.5rem 0;
+  }
+  .edit-picture {
+    position: relative;
+    display: block;
+    cursor: pointer;
+  }
+  .edit-picture .notch {
+    --cut: var(--color-ink);
+    aspect-ratio: 1.3;
+  }
+  .edit-picture .notch[data-empty] {
+    background: var(--color-orange);
+  }
+  .edit-picture .notch[data-empty]::before {
+    content: "";
+    position: absolute;
+    inset: 1.125rem;
+    border: 2px dashed #ffffff80;
+    border-radius: 1.25rem;
+  }
+  .edit-picture b {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+    font: 500 1.75rem/1.2 var(--font-display);
+    text-align: center;
+  }
+  .edit-picture .go {
+    background: var(--color-ink-3);
+  }
+  .edit-picture .go svg {
+    transition: rotate 0.5s var(--pop);
+  }
+  .edit-picture:is(:hover, [data-over]) .go {
+    background: var(--color-orange);
+  }
+  .edit-picture:is(:hover, [data-over]) .go svg {
+    rotate: 90deg;
+  }
+  .edit-picture:hover .notch > img {
+    scale: 1.05;
+  }
+  .edit-picture[data-over] .notch,
+  .edit-picture:has(:focus-visible) .notch {
+    outline: 3px solid #fff;
+    outline-offset: 0.25rem;
+  }
+  .edit-picture small {
+    display: block;
+    margin-top: 0.75rem;
+    color: var(--color-cloud);
+    font-size: 0.9em;
+    line-height: 1.4;
+  }
+  /* The testimonial as it stands on the home page */
+  .edit-quote {
+    position: relative;
+    display: flex;
+    min-height: 17rem;
+    padding: 4.25rem 1.5rem 1.5rem;
+    border-radius: 1.75rem;
+    background: linear-gradient(#343948, var(--color-ink-2));
+  }
+  .edit-quote .said svg {
+    position: absolute;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    width: 4rem;
+    color: #ffffff24;
+  }
+  .edit-quote .said figcaption {
+    padding-right: 4.5rem;
+  }
+  .edit-photo {
+    position: relative;
+    display: block;
+    width: fit-content;
+    cursor: pointer;
+  }
+  .edit-photo small {
+    display: block;
+    margin-top: 0.75rem;
+    color: var(--color-cloud);
+    font-size: 0.9em;
+    line-height: 1.4;
+  }
+  .edit-photo[data-over] .btn,
+  .edit-photo:has(:focus-visible) .btn {
+    outline: 3px solid var(--color-orange);
+    outline-offset: 0.25rem;
+  }
+  .edit-look {
+    padding: 1.25rem 1.5rem 1.375rem;
+    border-radius: 1.625rem;
+    background: var(--wall, var(--color-ink-2));
+    color: var(--on-wall, #fff);
+    transition:
+      background-color 0.4s,
+      color 0.4s;
+  }
+  .edit-look .chip {
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .edit-look strong {
+    display: block;
+    margin-top: 0.75rem;
+    font: 500 clamp(1.5rem, 2vw, 1.75rem) / 1.15 var(--font-display);
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+  }
+  .edit-look p {
+    margin-top: 0.375rem;
+    overflow-wrap: anywhere;
+  }
+
+  .walls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.375rem;
+  }
+  .walls legend {
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+  }
+  .walls label {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    font-size: 0.95em;
+    cursor: pointer;
+  }
+  .walls input,
+  .switch input {
+    position: absolute;
+    opacity: 0;
+  }
+  .walls i {
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 2px solid #ffffff40;
+    border-radius: 50%;
+    background: var(--wall);
+    transition: scale 0.4s var(--pop);
+  }
+  .walls label:hover i {
+    scale: 1.12;
+  }
+  .walls :checked + i {
+    box-shadow:
+      0 0 0 0.1875rem var(--color-ink),
+      0 0 0 0.375rem #fff;
+  }
+  .walls :focus-visible + i,
+  .switch :focus-visible + i {
+    outline: 3px solid var(--color-orange);
+    outline-offset: 0.5rem;
+  }
+
+  .switch {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    line-height: 1.35;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .switch i {
+    flex: none;
+    width: 3.5rem;
+    height: 2rem;
+    padding: 0.25rem;
+    border-radius: 2rem;
+    background: #8d93a6;
+    transition: background-color 0.25s;
+  }
+  .dark .switch i {
+    background: var(--color-ink-3);
+  }
+  .switch i::after {
+    content: "";
+    display: block;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: #fff;
+    transition: translate 0.4s var(--pop);
+  }
+  .switch input:checked + i {
+    background: var(--color-orange);
+  }
+  .switch :checked + i::after {
+    translate: 1.5rem 0;
+  }
+
+  .edit-save {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    display: grid;
+    gap: 0.875rem;
+    padding: 0.5rem 0 1.5rem;
+    background: var(--color-ink);
+  }
+
+  /* The parts of a post stand on a dashed line, like the steps on the home page */
+  .admin-parts {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.25rem;
+    min-width: 0;
+  }
+  .admin-parts > h2 {
+    font-size: clamp(1.875rem, 2.9vw, 2.625rem);
+  }
+  .admin-parts > .btn {
+    justify-self: start;
+  }
+  .admin-parts ol > li {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+  }
+  .admin-parts em {
+    display: none;
+    place-items: center;
+    width: 2.875rem;
+    height: 2.875rem;
+    margin-top: 1.625rem;
+    border: 2px dashed #8d93a6;
+    border-radius: 50%;
+    background: #fff;
+    transition:
+      rotate 0.8s var(--out),
+      border-color 0.25s;
+  }
+  .admin-parts em::after {
+    content: "";
+    width: 60%;
+    height: 60%;
+    border-radius: 50%;
+    background: var(--color-ink);
+  }
+  .admin-parts li:nth-child(odd) em::after {
+    background: var(--color-orange);
+  }
+  .admin-parts li:focus-within em {
+    rotate: 180deg;
+    border-color: var(--color-orange);
+  }
+  .admin-parts ol > li > div {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+    padding: 1.25rem;
+    border-radius: 2rem;
+    background: var(--color-mist);
+  }
+  .admin-parts header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .admin-parts h3 {
+    margin-right: auto;
+    font-size: 1.5625rem;
+  }
+  .admin-parts .pick {
+    background: #fff;
+  }
+  .admin-parts .pick:not(:disabled):hover {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .writing {
+    display: grid;
+    gap: 0.75rem;
+    padding-bottom: 1.625rem;
+    color: var(--color-soft);
+  }
+  .edit-more {
+    display: grid;
+    gap: 1.5rem;
+    /* Room for the glow around the fields */
+    padding: 0.375rem 0.375rem 2rem;
+  }
+
+  @media (min-width: 50rem) {
+    .login .hero {
+      height: clamp(38rem, 100dvh - 15rem, 47rem);
+    }
+    .login-foot {
+      min-height: 8.5rem;
+      padding-top: 5rem;
+    }
+    .field .eye {
+      width: 4.125rem;
+      height: 4.125rem;
+    }
+    .shelf {
+      grid-template-columns: 1fr 1fr;
+      padding-block: 4.5rem 5.5rem;
+    }
+    .admin-form {
+      padding-block: 3.5rem 4rem;
+    }
+    .edit-side {
+      padding: 2rem 2rem 0;
+    }
+    .edit-save {
+      padding-bottom: 2rem;
+    }
+    .admin-parts ol > li {
+      grid-template-columns: 2.875rem minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+    .admin-parts em {
+      display: grid;
+    }
+    .admin-parts ol > li:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      left: 1.375rem;
+      top: 4.5rem;
+      bottom: -1.625rem;
+      border-left: 2px dashed #8d93a6;
+    }
+    .admin-parts ol > li > div {
+      padding: 1.75rem;
+    }
+  }
+  /* Tablets: the bar has less room */
+  @media (min-width: 50rem) and (max-width: 74.99rem) {
+    .admin > .bar ul {
+      gap: 1.25rem;
+    }
+    .admin > .bar ul:last-of-type li:first-child {
+      display: none;
+    }
+  }
+  @media (max-width: 49.99rem) {
+    .login .field .btn svg {
+      display: none;
+    }
+  }
+
+  @media (min-width: 75rem) {
+    .shelf {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .admin-form {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 4.5rem;
+    }
+    /* Stays beside the form, with the save button always in reach */
+    .edit-side {
+      position: sticky;
+      top: 7.25rem;
+      align-self: start;
+      max-height: calc(100dvh - 8.5rem);
+      overflow: hidden auto;
+      scrollbar-width: none;
+    }
+    .edit-picture .notch {
+      aspect-ratio: 1.75;
+    }
+  }
+
+  @media screen {
+    html[data-motion="on"] {
+      .gear {
+        animation: menu-gear 1.6s linear infinite;
+      }
+      .admin-ok {
+        animation: hello 0.8s var(--pop) 0.35s backwards;
+      }
+      .login-say {
+        animation: say 0.5s var(--pop) backwards;
+      }
+      .login-foot p {
+        animation: soft 0.9s var(--out) 1.2s backwards;
+      }
+      .post[data-seen] .card-buttons {
+        animation: soft 0.8s var(--out) backwards;
+        animation-delay: calc(var(--i, 0) * 120ms + 0.45s);
+      }
+      /* Here the picture is inside the link, so the link itself holds still */
+      .add-card.maker[data-seen] > a {
+        animation: none;
+      }
+      .post[data-seen] .quote-card {
+        animation: rise 1s var(--out) backwards;
+        animation-delay: calc(var(--i, 0) * 110ms);
+      }
+      .add-card.maker[data-seen] :is(h2, p) {
+        animation: soft 0.8s var(--out) 0.45s backwards;
+      }
+      .admin dialog[open] {
+        animation: ask-in 0.6s var(--out);
+      }
+      .admin dialog[open]::backdrop {
+        animation: fade-in 0.3s;
+      }
+      .edit-picture .notch > img {
+        animation: settle 1.1s var(--out);
+      }
+    }
+  }
+}
+
+/* Phones and tablets: only moving and fading, like the rest of the site */
+@layer components {
+  @media screen and (pointer: coarse), screen and (max-width: 49.99rem) {
+    html[data-motion="on"] .post[data-seen] .quote-card {
+      animation-name: rise-light;
+      animation-duration: 0.8s;
+    }
+  }
+}
+
+@keyframes say {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem) scale(0.5);
+  }
+}
+@keyframes ask-in {
+  from {
+    opacity: 0;
+    transform: perspective(64rem) translateY(6rem) rotateX(-30deg) scale(0.92);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

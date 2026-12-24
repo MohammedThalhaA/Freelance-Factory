@@ -14,6 +14,7 @@ export function Notch({
   style,
   tilt,
   early,
+  icon = "out",
 }: {
   src: string;
   alt: string;
@@ -24,13 +25,14 @@ export function Notch({
   tilt?: boolean;
   /** Loads with the page, for pictures just below the first screen */
   early?: boolean;
+  icon?: "out" | "plus";
 }) {
   return (
     <span className={`notch ${className ?? ""}`} style={style} data-tilt={tilt || undefined}>
       <Image src={src} alt={alt} width={1080} height={1040} sizes={sizes} loading={early ? "eager" : "lazy"} />
       <span className="cut" />
       <span className="go">
-        <Icon name="out" />
+        <Icon name={icon} />
       </span>
     </span>
   );
