@@ -26,7 +26,7 @@ export function Maker({ member: m, i }: { member: Member; i: number }) {
         src={m.image ?? robotOf(m.service)}
         tilt
         alt=""
-        sizes="(min-width: 1200px) 300px, 50vw"
+        sizes="(min-width: 800px) 300px, 50vw"
         style={{ background: i % 2 ? "var(--color-peach)" : "var(--color-steel)" }}
       />
       <span className="chip mt-3.5 mb-2 max-tab:!px-3 max-tab:!py-1.5 max-tab:!text-[0.875rem] tab:mt-6 tab:mb-3.5">

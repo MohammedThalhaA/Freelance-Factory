@@ -238,6 +238,9 @@
     overflow: hidden;
     clip-path: none;
   }
+  .maker[data-photo] .notch > img {
+    transform-origin: 50% 0;
+  }
   .maker[data-photo]:hover .notch > img {
     scale: 1.06;
   }

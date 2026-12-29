@@ -181,6 +181,7 @@ function FormShell({
         <label
           className={card ? "edit-photo" : "edit-picture"}
           data-over={over || undefined}
+          data-person={robot && ""}
           onDragOver={(e) => {
             e.preventDefault();
             setOver(true);
@@ -408,7 +409,7 @@ export function MemberForm({ item, services }: { item?: Member; services: string
       image={item?.image}
       hidden={item?.hidden}
       robot={robotOf}
-      shape="An upright photo looks best. Without one the robot stands there."
+      shape="It stands like this on the site. An upright photo looks best. Without one the robot stands there."
       look={{ title: item?.name || "Their name", line: item?.text ?? "", service: item?.service ?? services[0] }}
       read={(form) => ({
         title: text(form, "name") || "Their name",

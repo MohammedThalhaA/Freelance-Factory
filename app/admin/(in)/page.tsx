@@ -159,6 +159,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
             data-in="card"
             data-hidden={c.hidden || undefined}
             data-robot={c.robot || undefined}
+            data-person={kind === "team" || undefined}
             style={{ "--i": (i + 1) % 3 } as CSSProperties}
           >
             <Link href={`/admin/edit?kind=${kind}&slug=${c.slug}`} className="block rounded-[2rem]">
