@@ -19,7 +19,7 @@ import { getTeam } from "@/lib/team";
 import { getWork } from "@/lib/work";
 import { Heading, ReadAlong } from "@/components/words";
 
-const title = `Freelance Web and App Developers, Video Editors | ${site.name}`;
+const title = `${site.name} — Web, App & Software Developers, Video Editors`;
 
 export const metadata = {
   ...pageMeta(
