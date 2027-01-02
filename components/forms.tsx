@@ -53,7 +53,7 @@ export function ContactForm({ services, whatsapp, email }: Props) {
     const data = new FormData(e.currentTarget);
     const name = String(data.get("name")).trim();
     const picked = data.getAll("service").join(", ");
-    const text = [`Hi Freelance Factory, I am ${name}.`, picked && `I need: ${picked}`, String(data.get("idea")).trim()]
+    const text = [`Hi Kiwi Softwares, I am ${name}.`, picked && `I need: ${picked}`, String(data.get("idea")).trim()]
       .filter(Boolean)
       .join("\n\n");
     const by = (e.nativeEvent as SubmitEvent).submitter?.getAttribute("value");

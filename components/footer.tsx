@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { contacts, place, site } from "@/lib/site";
 import { services } from "@/lib/services";
+import { BrandMark } from "./brand";
 import { Icon } from "./icons";
 import { MotionButton } from "./motion";
 import { Heading } from "@/components/words";
@@ -43,14 +43,9 @@ export function Footer() {
       <hr className="my-[2.125rem] border-white/15 tab:my-[3.25rem]" />
       <div className="grid grid-cols-2 gap-x-5 gap-y-[2.125rem] desk:grid-cols-[1.7fr_1fr_1.1fr_1.1fr] desk:gap-[3.125rem]">
         <div className="col-span-2 desk:col-span-1">
-          <Image
-            src="/brand/logo-on-dark.svg"
-            alt="Freelance Factory"
-            width={236}
-            height={66}
-            className="mb-[1.375rem] h-14 w-auto tab:h-[4.125rem]"
-            unoptimized
-          />
+          <div className="mb-[1.375rem]">
+            <BrandMark size="footer" alt="Kiwi Softwares" />
+          </div>
           <p className="max-w-[20.625rem]">
             Freelance website, app and software developers and video editors in {place}, working as one team.
           </p>

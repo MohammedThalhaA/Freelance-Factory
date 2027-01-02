@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { BrandMark } from "./brand";
 import { Icon } from "./icons";
 
 export type BarLink = {
@@ -58,7 +59,7 @@ export function Nav() {
       left={links.slice(0, 3)}
       right={links.slice(3)}
       here={here}
-      home={{ href: "/", label: "Freelance Factory, home" }}
+      home={{ href: "/", label: "Kiwi Softwares, home" }}
       action={(place, close) =>
         place === "bar" ? (
           <Link href="/contact" className="cta" aria-current={here("/contact")} onClick={close}>
@@ -133,15 +134,7 @@ export function TopBar({ left, right, here, home, action }: BarProps) {
       <nav className="bar" aria-label="Main" ref={bar}>
         <ul>{left.map(item)}</ul>
         <Link href={home.href} aria-label={home.label} onClick={close}>
-          <Image
-            src="/brand/logo-on-dark.svg"
-            alt=""
-            width={168}
-            height={47}
-            className="h-[2.625rem] w-auto tab:h-[2.9375rem]"
-            unoptimized
-            loading="eager"
-          />
+          <BrandMark size="nav" />
         </Link>
         <ul>
           {right.map(item)}

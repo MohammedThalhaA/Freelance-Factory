@@ -10,7 +10,7 @@ import { getWork } from "@/lib/work";
 export const metadata = pageMeta(
   "/work",
   "Portfolio: Websites, Apps, Software and Videos",
-  "Website design, mobile app, billing software and video editing samples by the Freelance Factory team. See how we work before you hire us.",
+  "Website design, mobile app, billing software and video editing samples by the Kiwi Softwares team. See how we work before you hire us.",
 );
 
 export default async function WorkPage() {

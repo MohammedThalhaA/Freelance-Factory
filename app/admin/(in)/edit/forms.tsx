@@ -232,7 +232,7 @@ function FormShell({
           <div
             className="edit-look"
             style={
-              wall && ({ "--wall": wall.wall, "--on-wall": wall.text === "ink" ? "#1b1e29" : "#fff" } as CSSProperties)
+              wall && ({ "--wall": wall.wall, "--on-wall": wall.text === "ink" ? "#141414" : "#fff" } as CSSProperties)
             }
             aria-hidden="true"
           >

@@ -6,18 +6,41 @@
 }
 
 @theme {
-  --color-ink: #1b1e29;
-  --color-ink-2: #2a2e3b;
-  --color-ink-3: #383d4c;
-  --color-bar: #0d0f16;
-  --color-orange: #fe4416;
-  /* Deeper orange for small text and icons on white, so they stay easy to read */
-  --color-orange-deep: #d63109;
-  --color-peach: #ffd6c4;
-  --color-mist: #f1f2f6;
-  --color-steel: #e3e5ec;
-  --color-soft: #5a6072;
-  --color-cloud: #c3c8d6;
+  /* Default Green Palette */
+  --color-leaf-50: #f4f9ee;
+  --color-leaf-100: #e6f1d8;
+  --color-leaf-200: #d3e8bb;
+  --color-leaf-250: #b6e07a;
+  --color-leaf-300: #bddb9a;
+  --color-leaf-400: #9fd35a;
+  --color-leaf-450: #8db446;
+  --color-leaf-500: #7fa53a;
+  --color-leaf-600: #6a8d2d;
+  --color-hero-top: #eaf4dc;
+  --color-hero-bottom: #cfe5b4;
+  --color-backdrop: #eef1ea;
+  --color-on-leaf: #ffffff;
+
+  /* Default Black Palette */
+  --color-ink: #141414;
+  --color-ink-top: #262626;
+  --color-ink-soft: #2a2a2a;
+  --color-ink-text: #141414;
+  --color-scrim: #141414;
+  --color-on-ink: #ffffff;
+
+  /* Site semantic tokens mapped to Green & Black */
+  --color-ink-2: #262626;
+  --color-ink-3: #2a2a2a;
+  --color-bar: #141414;
+  --color-orange: #7fa53a;
+  /* Deeper green for small text and icons on white, so they stay easy to read */
+  --color-orange-deep: #6a8d2d;
+  --color-peach: #d3e8bb;
+  --color-mist: #eef1ea;
+  --color-steel: #e6f1d8;
+  --color-soft: #5a5e54;
+  --color-cloud: #c8cec0;
   --breakpoint-tab: 50rem;
   --breakpoint-desk: 75rem;
 }
@@ -789,7 +812,7 @@
     color: #fff;
   }
   .arrow.next:hover {
-    background: #ff6a42;
+    background: var(--color-leaf-600);
   }
   .edge {
     position: absolute;
@@ -944,14 +967,14 @@
   }
   .field:focus-within {
     border-color: var(--color-orange-deep);
-    box-shadow: 0 0 0 0.25rem #ffd6c4;
+    box-shadow: 0 0 0 0.25rem var(--color-leaf-200);
   }
   .field i {
     flex: none;
     width: 3.375rem;
     height: 3.375rem;
     border-radius: 50%;
-    background: #ffe6dc;
+    background: var(--color-leaf-100);
     color: var(--color-orange-deep);
     display: grid;
     place-items: center;

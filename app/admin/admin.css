@@ -96,7 +96,7 @@
     width: 3.375rem;
     height: 3.375rem;
     border-radius: 50%;
-    background: #ffe6dc;
+    background: var(--color-leaf-100);
     color: var(--color-orange-deep);
     transition:
       background-color 0.25s,
@@ -373,7 +373,7 @@
     color: #fff;
   }
   .admin dialog::backdrop {
-    background: #0d0f16cc;
+    background: #141414cc;
   }
   .admin dialog > div {
     padding: 2.5rem;
@@ -530,7 +530,7 @@
     min-height: 17rem;
     padding: 4.25rem 1.5rem 1.5rem;
     border-radius: 1.75rem;
-    background: linear-gradient(#343948, var(--color-ink-2));
+    background: linear-gradient(#333333, var(--color-ink-2));
   }
   .edit-quote .said svg {
     position: absolute;

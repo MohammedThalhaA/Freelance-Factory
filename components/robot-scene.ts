@@ -8,8 +8,8 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 type Vec3 = [number, number, number];
 
 const PI = Math.PI;
-const ORANGE = "#DE4600";
-const INK = "#1B1E29";
+const ORANGE = "#7FA53A";
+const INK = "#141414";
 
 const glossy = (color: string, extra: THREE.MeshPhysicalMaterialParameters = {}) =>
   new THREE.MeshPhysicalMaterial({ color, roughness: 0.34, clearcoat: 0.7, clearcoatRoughness: 0.18, ...extra });

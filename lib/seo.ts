@@ -32,7 +32,7 @@ const shareImage = {
   url: "/images/share.png",
   width: 1200,
   height: 630,
-  alt: "Freelance Factory, your digital build team",
+  alt: "Kiwi Softwares, your digital build team",
 };
 
 /* Facts about the business in the form Google reads (schema.org) */

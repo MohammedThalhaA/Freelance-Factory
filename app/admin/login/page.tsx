@@ -66,7 +66,7 @@ export default async function LoginPage() {
         </div>
       </main>
       <div className="dark login-foot">
-        <p>Only for the Freelance Factory team. You stay logged in on this device for 7 days.</p>
+        <p>Only for the Kiwi Softwares team. You stay logged in on this device for 7 days.</p>
       </div>
     </div>
   );

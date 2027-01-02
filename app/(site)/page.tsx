@@ -74,7 +74,7 @@ export default async function Home() {
           <Sparks className="text-orange-deep" />
         </span>
         <Heading as="h1" now>
-          We’re <span className="hot">Freelance Factory,</span> <span className="line">your digital build team</span>
+          We’re <span className="hot">Kiwi Softwares,</span> <span className="line">your digital build team</span>
         </Heading>
         <p className="sub">Freelance website, app and software developers and video editors, in one team.</p>
         <div className="stage">

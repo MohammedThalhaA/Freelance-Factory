@@ -4,7 +4,7 @@
  * Until the domain and one contact are added, Google is told not to list the site.
  */
 export const site = {
-  name: "Freelance Factory",
+  name: "Kiwi Softwares",
   /** Your domain, for example "https://freelancefactory.in" */
   url: "",
   /** Your city, for example "Chennai". It goes into page titles for local Google search. */
